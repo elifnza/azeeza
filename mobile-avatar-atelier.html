@@ -91,6 +91,10 @@
   .cover-img{width:100%;max-width:260px;margin:0 auto 18px;border-radius:12px}
   .box-logo{width:100%;max-width:340px;margin:0 auto 18px;border-radius:16px}
 
+  .time-badge{display:inline-block;background:var(--text);color:var(--white);font-size:.85rem;font-weight:500;padding:8px 16px;border-radius:999px;margin-bottom:18px}
+  .hour-note{margin-top:18px;background:var(--blush);border-radius:16px;padding:16px 20px;font-size:.98rem}
+  .hour-note strong{font-weight:600}
+
   /* Handy-Mockup */
   .phone{
     width:250px;height:510px;margin:0 auto;border-radius:38px;background:var(--text);
@@ -110,6 +114,8 @@
   .screen video.reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
   .screen video.reel.show{opacity:1}
   .screen.has-videos .screen-placeholder{display:none}
+  .play-btn{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,253,251,.9);color:var(--text);font-size:1.5rem;padding-left:5px;cursor:pointer;box-shadow:0 6px 18px rgba(74,51,40,.25)}
+  .screen.needs-tap .play-btn{display:block}
 
   /* Kennst du das */
   .soft{background:var(--white)}
@@ -273,11 +279,13 @@
   <div class="wrap hero-grid">
     <div>
       <img class="hero-logo" src="atelier-logo.jpg" alt="Mobile Avatar Atelier">
+      <span class="time-badge">⏱ Dein Avatar, fertig in einer Stunde</span>
       <h1>Kein Laptop, kein Gesicht, kein Technikstress.<br><em class="script">Dein KI-Avatar entsteht am Handy.</em></h1>
       <p class="lead">Erstelle Bilder und kurze B-Roll-Clips von wenigen Sekunden für deine Reels, mit deinem persönlichen KI-Avatar. Schritt für Schritt erklärt, zum direkten Mitmachen.</p>
       <a class="btn checkout" href="#">Jetzt einsteigen</a>
       <span class="btn-note price-note">Launch-Preis 27 € statt 47 € bis <span class="launch-date">DATUM</span> · Sofortiger Zugang</span>
       <div class="chips">
+        <span class="chip">⏱ Max. 1 Stunde</span>
         <span class="chip">📱 100 % am Handy</span>
         <span class="chip">🎬 Videos zum Mitmachen</span>
         <span class="chip">✨ Nur ausgewählte Tools</span>
@@ -288,8 +296,9 @@
     <div>
       <div class="phone">
         <div class="screen">
-          <video class="reel" muted playsinline preload="auto"></video>
-          <video class="reel" muted playsinline preload="auto"></video>
+          <video class="reel" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+          <video class="reel" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+          <button class="play-btn" type="button" aria-label="Video abspielen">▶</button>
           <span class="screen-placeholder">Platz für deine<br>Beispielvideos</span>
         </div>
       </div>
@@ -318,6 +327,7 @@
     <span class="eyebrow">Bewusst klein gehalten</span>
     <h2>Kein riesiger KI-Kurs. <em class="script">Sondern genau das, was du brauchst.</em></h2>
     <p>Im Mobile Avatar Atelier geht es um genau eine Sache: kurze B-Roll-Clips mit deinem Avatar, der in jedem Video gleich aussieht. Du bekommst keine endlose Liste mit Tools, aus denen du dir selbst etwas zusammensuchen musst. Ich habe die Tools für dich ausgewählt und zeige dir nur diese, Schritt für Schritt. So kommst du ohne großen Aufwand und ohne Verwirrung zu deinem ersten Avatar.</p>
+    <p class="hour-note"><strong>Der ganze Kurs dauert maximal eine Stunde.</strong> Du schaust zu, machst direkt mit und hast danach deinen fertigen Avatar.</p>
   </div>
 </section>
 
@@ -512,6 +522,7 @@
       <p class="price-label" id="priceLabel">Launch-Preis, nur bis <span class="launch-date">DATUM</span></p>
       <ul class="incl">
         <li>Willkommensvideo + 4 Hauptvideos + Abschlussvideo</li>
+        <li>Kurs in maximal einer Stunde durchgearbeitet</li>
         <li>Komplett am Handy, ohne Laptop</li>
         <li>Nur ausgewählte Tools, kein Tool-Chaos</li>
         <li>Alle Prompts zum Kopieren als PDF</li>
@@ -667,14 +678,27 @@
     const players = screen.querySelectorAll('video.reel');
     screen.classList.add('has-videos');
     let idx = 0, cur = 0;
-    function start(player, src){
-      player.src = src; player.load();
-      const p = player.play(); if (p) p.catch(()=>{});
+    function tryPlay(player){
+      player.muted = true; player.defaultMuted = true;
+      const p = player.play();
+      if (p) p.then(() => screen.classList.remove('needs-tap'))
+              .catch(() => screen.classList.add('needs-tap'));
     }
+    function start(player, src){
+      player.muted = true; player.setAttribute('muted','');
+      player.src = src; player.load();
+      tryPlay(player);
+    }
+    // Falls der Browser (z. B. Instagram, Stromsparmodus) Autoplay blockiert:
+    // beim ersten Tippen oder Scrollen erneut starten, sonst Play-Button zeigen.
+    const retry = () => { if (players[cur].paused) tryPlay(players[cur]); };
+    ['touchstart','click','scroll'].forEach(ev => window.addEventListener(ev, retry, {passive:true}));
+    screen.querySelector('.play-btn').addEventListener('click', () => tryPlay(players[cur]));
+    setTimeout(() => { if (players[cur].paused) screen.classList.add('needs-tap'); }, 2500);
     players.forEach(v => v.addEventListener('ended', () => {
       if (v !== players[cur]) return;
       idx = (idx + 1) % BEISPIELVIDEOS.length;
-      if (BEISPIELVIDEOS.length === 1) { v.currentTime = 0; v.play(); return; }
+      if (BEISPIELVIDEOS.length === 1) { v.currentTime = 0; tryPlay(v); return; }
       const next = players[1 - cur];
       start(next, BEISPIELVIDEOS[idx]);
       next.classList.add('show'); v.classList.remove('show');

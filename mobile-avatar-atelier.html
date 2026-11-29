@@ -66,6 +66,13 @@ try { digistorePromocode( { "product_id": 774094, "adjust_domain": true } ); } c
     font-size:.85rem;padding:10px 16px;font-weight:400
   }
   .launchbar strong{font-weight:600}
+  .code{display:inline-block;font-weight:600;letter-spacing:.12em;border:1.5px dashed currentColor;border-radius:6px;padding:0 6px;margin:0 2px}
+  .code-box{margin:0 auto 26px;max-width:320px;background:var(--blush);border:1.5px dashed var(--rose-deep);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+  .code-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);font-weight:500}
+  .code-row{font-size:1.05rem}
+  .code-row .code{color:var(--text)}
+  .code-row strong{font-weight:600;color:var(--rose-deep)}
+  .code-result{font-size:.85rem;color:var(--text-soft)}
 
   /* Buttons */
   .btn{
@@ -247,8 +254,8 @@ try { digistorePromocode( { "product_id": 774094, "adjust_domain": true } ); } c
   .cmp-table tr:last-child .hl{border-radius:0 0 12px 12px}
   .cmp-table .yes{color:var(--rose-deep);font-weight:600;font-size:1rem}
   .cmp-table .no{color:#c9bcb3;font-size:.9rem}
-  .cmp-table .price-row td{font-weight:500;vertical-align:bottom;padding-bottom:14px}
-  .cmp-old{color:var(--text-soft);font-weight:300;font-size:.8rem;display:block}
+  .cmp-table .price-row td{font-weight:500;vertical-align:top;padding-bottom:14px}
+  .cmp-old{color:var(--text-soft);font-weight:300;font-size:.72rem;display:block;line-height:1.3;margin-top:2px}
   .aff-only{display:inline-block;margin-top:12px;font-size:.75rem;font-weight:500;color:var(--rose-deep);background:var(--blush);padding:4px 12px;border-radius:999px}
   .pdf-hint{font-size:.78rem;color:var(--text-soft);margin-top:18px;padding-top:14px;border-top:1px solid var(--blush)}
   .cmp-table th:nth-child(2),.cmp-table th:nth-child(3){width:22%}
@@ -272,11 +279,11 @@ try { digistorePromocode( { "product_id": 774094, "adjust_domain": true } ); } c
 <!-- ============ EINSTELLUNGEN ============
      Nur hier unten im <script> am Ende der Seite ändern:
      CHECKOUT_URL = dein Digistore24-Bestelllink
-     LAUNCH = true (27 €) / false (47 €)
+     LAUNCH = true (Code LAUNCH: 20 € Rabatt) / false (nur 47 €)
      ======================================= -->
 
 <div class="launchbar" id="launchbar">
-  <strong>Launch-Preis:</strong> 27 € statt 47 €, nur bis <span class="launch-date">DATUM</span>. Danach gilt der reguläre Preis.
+  <strong>Launch-Rabatt:</strong> Mit dem Code <span class="code">LAUNCH</span> sparst du 20 € und zahlst nur 27 €. Gültig bis <span class="launch-date">DATUM</span>.
 </div>
 
 <!-- HERO -->
@@ -288,7 +295,7 @@ try { digistorePromocode( { "product_id": 774094, "adjust_domain": true } ); } c
       <h1>Kein Laptop, kein Gesicht, kein Technikstress.<br><em class="script">Dein KI-Avatar entsteht am Handy.</em></h1>
       <p class="lead">Erstelle Bilder und kurze B-Roll-Clips von wenigen Sekunden für deine Reels, mit deinem persönlichen KI-Avatar. Schritt für Schritt erklärt, zum direkten Mitmachen.</p>
       <a class="btn checkout" href="https://www.checkout-ds24.com/product/774094">Jetzt einsteigen</a>
-      <span class="btn-note price-note">Launch-Preis 27 € statt 47 € bis <span class="launch-date">DATUM</span> · Sofortiger Zugang</span>
+      <span class="btn-note price-note">47 € · mit Code <strong>LAUNCH</strong> nur 27 € bis <span class="launch-date">DATUM</span> · Sofortiger Zugang</span>
       <div class="chips">
         <span class="chip">⏱ Max. 1 Stunde</span>
         <span class="chip">📱 100 % am Handy</span>
@@ -514,17 +521,21 @@ try { digistorePromocode( { "product_id": 774094, "adjust_domain": true } ); } c
           <tr><td>Provision auf den Kurs</td><td>40 %</td><td class="hl"><strong>50 %</strong></td></tr>
           <tr><td>Provision auf den Fahrplan</td><td>40 %</td><td class="hl"><strong>60 %</strong></td></tr>
           <tr><td>Provision auf die 22 Alltagsszenen</td><td>40 %</td><td class="hl">40 %</td></tr>
-          <tr class="price-row"><td>Preis</td><td>17 €</td><td class="hl"><s class="cmp-old">47 €</s> <span class="cmp-price">27 €</span></td></tr>
+          <tr class="price-row"><td>Preis</td><td>17 €</td><td class="hl"><span class="cmp-price">47 €</span><span class="cmp-old cmp-code">mit LAUNCH 27 €</span></td></tr>
         </tbody>
       </table>
     </div>
     <div class="price-box">
       <img class="box-logo" src="atelier-logo.jpg" alt="Mobile Avatar Atelier">
       <div>
-        <span class="price-old" id="priceOld">47 €</span>
-        <span class="price-new" id="priceNew">27 €</span>
+        <span class="price-new" id="priceNew">47 €</span>
       </div>
-      <p class="price-label" id="priceLabel">Launch-Preis, nur bis <span class="launch-date">DATUM</span></p>
+      <p class="price-label" id="priceLabel">Einmalzahlung</p>
+      <div class="code-box" id="codeBox">
+        <span class="code-label">Launch-Rabatt bis <span class="launch-date">DATUM</span></span>
+        <span class="code-row">Code <span class="code">LAUNCH</span> = <strong>−20 €</strong></span>
+        <span class="code-result">Du zahlst nur 27 €</span>
+      </div>
       <ul class="incl">
         <li>Willkommensvideo + 4 Hauptvideos + Abschlussvideo</li>
         <li>Kurs in maximal einer Stunde durchgearbeitet</li>
@@ -635,7 +646,7 @@ try { digistorePromocode( { "product_id": 774094, "adjust_domain": true } ); } c
     <h2>Dein Avatar. Dein Tempo. <em class="script">Dein Handy.</em></h2>
     <p>Du brauchst keinen Laptop und keine Stunden am Stück. Nur ein paar ruhige Minuten und den Mut, es auszuprobieren.</p>
     <a class="btn checkout" href="https://www.checkout-ds24.com/product/774094">Jetzt einsteigen</a>
-    <span class="btn-note price-note">Launch-Preis 27 € statt 47 € bis <span class="launch-date">DATUM</span> · Sofortiger Zugang</span>
+    <span class="btn-note price-note">47 € · mit Code <strong>LAUNCH</strong> nur 27 € bis <span class="launch-date">DATUM</span> · Sofortiger Zugang</span>
   </div>
 </section>
 
@@ -650,7 +661,7 @@ try { digistorePromocode( { "product_id": 774094, "adjust_domain": true } ); } c
   const CHECKOUT_URL = "https://www.checkout-ds24.com/product/774094"; // dein Digistore24-Bestelllink
   const PDF_CHECKOUT_URL = "https://www.digistore24.com/product/PDF-PRODUKT-ID"; // Bestelllink der PDF (17 €)
   const PROMPTS_CHECKOUT_URL = "https://www.digistore24.com/product/PROMPTS-PRODUKT-ID"; // Bestelllink 22 Alltagsszenen (12 €)
-  const LAUNCH = true;              // true = Launch-Preis 27 €, false = regulär 47 €
+  const LAUNCH = true;              // true = Hinweis auf Code LAUNCH (−20 €) zeigen, false = nur 47 €
   const LAUNCH_ENDE = "2026-12-17"; // letzter Tag des Launch-Preises, z. B. "2026-12-07"
                                     // Ab dem Tag danach zeigt die Seite automatisch 47 €.
                                     // (Den Preis bei Digistore24 musst du selbst umstellen!)
@@ -715,11 +726,8 @@ try { digistorePromocode( { "product_id": 774094, "adjust_domain": true } ); } c
 
   if (!launchActive) {
     document.getElementById('launchbar').style.display = 'none';
-    document.getElementById('priceOld').style.display = 'none';
-    document.getElementById('priceNew').textContent = '47 €';
-    document.getElementById('priceLabel').textContent = 'Einmalzahlung';
-    document.querySelectorAll('.cmp-price').forEach(n => n.textContent = '47 €');
-    document.querySelectorAll('.cmp-old').forEach(n => n.style.display = 'none');
+    document.getElementById('codeBox').style.display = 'none';
+    document.querySelectorAll('.cmp-code').forEach(n => n.style.display = 'none');
     document.querySelectorAll('.price-note').forEach(n => n.textContent = '47 € · Sofortiger Zugang');
   }
 </script>

@@ -84,6 +84,13 @@
   }
   .karte p { color: var(--text-weich); font-size: 0.98rem; }
   .karte strong { color: var(--text); }
+  .mails {
+    margin: 10px 0 12px 20px;
+    color: var(--text-weich);
+    font-size: 0.98rem;
+  }
+  .mails li { margin-bottom: 6px; padding-left: 4px; }
+  .mails li::marker { color: var(--rosa-dunkel); font-weight: 700; }
   .karte p.hinweis { font-size: 0.8rem; margin-top: 10px; opacity: 0.85; }
   a.mail {
     color: var(--rosa-dunkel);
@@ -129,7 +136,13 @@
     <div class="icon">📩</div>
     <div>
       <h2>So geht es jetzt weiter</h2>
-      <p>Deine Zugangsdaten kommen in <strong>wenigen Minuten per E-Mail</strong>. Schau auch im <strong>Spam-Ordner</strong> nach.</p>
+      <p>In den nächsten Minuten bekommst du <strong>3 E-Mails</strong>:</p>
+      <ol class="mails">
+        <li>Eine <strong>Bestätigungsmail</strong> von Digistore24</li>
+        <li>Eine Mail mit deinen <strong>Zugangsdaten zum Kurs</strong></li>
+        <li>Eine Mail mit wichtigen <strong>Links zur Provision</strong> und zur <strong>Telegram-Gruppe</strong></li>
+      </ol>
+      <p>Schau auch im <strong>Spam-Ordner</strong> nach.</p>
       <p class="hinweis">Die Abbuchung erfolgt durch Digistore24.com.</p>
     </div>
   </div>

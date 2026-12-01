@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partnerprogramm – Mobile Avatar Atelier | azeeza media</title>
+<meta name="description" content="Partnerprogramm des Mobile Avatar Atelier: Provision, Partnerlink und fertige Werbetexte für Affiliates.">
+<style>
+  :root{
+    --creme:#FBF6F1;
+    --creme-dark:#F4EAE2;
+    --rosa:#EBCFCB;
+    --rosa-soft:#F6E4E1;
+    --rose:#B5797A;
+    --rose-dark:#8E5859;
+    --text:#4A3B3B;
+    --muted:#7D6B6B;
+    --white:#FFFFFF;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--creme);
+    color:var(--text);
+    line-height:1.65;
+    font-size:17px;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--rose-dark);line-height:1.25;font-weight:700}
+  h1{font-size:2rem}
+  h2{font-size:1.55rem;margin-bottom:.9rem}
+  h3{font-size:1.15rem;margin-bottom:.4rem}
+  p{margin-bottom:.9rem}
+  a{color:var(--rose-dark)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+  header{
+    background:linear-gradient(180deg,var(--rosa) 0%,var(--creme) 100%);
+    padding:56px 0 40px;text-align:center;
+  }
+  .logo{display:block;width:auto;height:auto;max-width:180px;max-height:140px;margin:0 auto 22px}
+  .eyebrow{
+    display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--rose-dark);background:var(--white);padding:6px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  header p.lead{max-width:560px;margin:16px auto 0;color:var(--muted)}
+
+  section{padding:36px 0}
+  .card{
+    background:var(--white);border-radius:var(--radius);padding:24px;
+    box-shadow:0 4px 18px rgba(142,88,89,.08);margin-bottom:18px;
+  }
+  .note{
+    background:var(--rosa-soft);border-left:4px solid var(--rose);
+    border-radius:12px;padding:16px 18px;margin-top:8px;
+  }
+  .note strong{color:var(--rose-dark)}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 14px}
+  th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--creme-dark);vertical-align:top}
+  th{font-size:.85rem;color:var(--muted);font-weight:600}
+  td.pct{font-weight:700;color:var(--rose-dark);white-space:nowrap}
+
+  .steps{counter-reset:step;list-style:none}
+  .steps li{counter-increment:step;position:relative;padding-left:48px;margin-bottom:22px}
+  .steps li::before{
+    content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;
+    background:var(--rose);color:var(--white);font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+
+  .btn{
+    display:inline-block;background:var(--rose);color:var(--white);text-decoration:none;
+    padding:14px 26px;border-radius:999px;font-weight:600;border:none;cursor:pointer;font-size:1rem;
+    transition:background .2s;
+  }
+  .btn:hover{background:var(--rose-dark)}
+  .btn-small{
+    background:var(--rosa-soft);color:var(--rose-dark);border:1px solid var(--rosa);
+    padding:8px 16px;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  }
+  .btn-small:hover{background:var(--rosa)}
+  .btn-small.copied{background:var(--rose);color:var(--white);border-color:var(--rose)}
+
+  .linkbox{
+    background:var(--creme);border:1px dashed var(--rose);border-radius:12px;
+    padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;
+    word-break:break-all;margin:10px 0;
+  }
+  .hint{font-size:.9rem;color:var(--muted)}
+
+  .copyblock{
+    background:var(--creme);border-radius:12px;padding:16px;white-space:pre-line;margin:10px 0 12px;font-size:.96rem;
+  }
+  .slide-label{
+    display:inline-block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--white);background:var(--rose);padding:3px 10px;border-radius:999px;margin-bottom:8px;
+  }
+  .slide-title{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--rose-dark);font-size:1.08rem;margin-bottom:4px}
+
+  .cta{text-align:center;padding:44px 0}
+  footer{
+    text-align:center;padding:28px 0 40px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--creme-dark);
+  }
+  footer a{color:var(--muted);margin:0 8px}
+
+  @media (max-width:520px){
+    body{font-size:16px}
+    h1{font-size:1.65rem}
+    h2{font-size:1.35rem}
+    .card{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="atelier-logo.jpg" alt="Mobile Avatar Atelier" class="logo">
+    <span class="eyebrow">Partnerprogramm</span>
+    <h1>Empfiehl das Mobile Avatar Atelier und verdiene mit</h1>
+    <p style="margin-top:14px;font-size:.92rem"><a href="#kurs">Kurs</a> · <a href="#fahrplan">Avatar-Fahrplan</a> · <a href="#alltagsszenen">22 Alltagsszenen</a></p>
+    <p class="lead">Hier findest du alles, was du als Partnerin brauchst: deine Provision, deinen Link und fertige Werbetexte zum Kopieren.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Worum geht's -->
+  <section id="kurs">
+    <div class="wrap">
+      <h2>Worum geht's?</h2>
+      <div class="card">
+        <p>Das <strong>Mobile Avatar Atelier</strong> ist ein kompakter Selbstlernkurs. Deine Leserinnen erstellen in etwa einer Stunde ihren eigenen KI-Avatar und daraus kurze B-Roll-Videos ohne Sprache für Reels – komplett am Handy und mit nur zwei ausgewählten Tools.</p>
+        <p>Perfekt für Frauen, die Content machen wollen, ohne ihr Gesicht zu zeigen.</p>
+        <div class="note">
+          <strong>Wichtig:</strong> Der Kurs ist für kurze B-Roll-Clips gedacht – nicht für lange Videos, in denen der Avatar spricht. Bitte bewirb ihn auch so.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avatar-Fahrplan -->
+  <section id="fahrplan">
+    <div class="wrap">
+      <h2>Der Avatar-Fahrplan</h2>
+      <div class="card">
+        <p><strong>Der Avatar-Fahrplan: So entsteht dein KI-Avatar</strong> ist eine PDF-Anleitung, die den ganzen Weg in vier Etappen zeigt: Avatar erstellen, eigenes Avatar-Plugin, Posen übernehmen und vom Bild zum Video – komplett mit dem Handy.</p>
+        <p>Mit allen Prompts zum Kopieren und Schritt für Schritt mit Screenshots. Ideal für alle, die lieber lesen als Videos schauen, oder einen günstigeren Einstieg suchen.</p>
+        <table>
+          <tbody>
+            <tr><td>Preis</td><td class="pct">17 €</td></tr>
+            <tr><td>Deine Provision</td><td class="pct">40 %</td></tr>
+            <tr><td>Als Kurskäuferin</td><td class="pct">60 %</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-bottom:0">Dein Affiliate-Link ist derselbe wie für den Kurs – <a href="#so-gehts">so funktioniert's</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 Alltagsszenen -->
+  <section id="alltagsszenen">
+    <div class="wrap">
+      <h2>22 Alltagsszenen</h2>
+      <div class="card">
+        <p><strong>22 Alltagsszenen für deinen Avatar</strong> ist eine PDF mit 22 fertigen Video-Prompts zum Kopieren, jeweils mit Beispielbild. Damit bekommt der eigene Avatar sofort Bewegung für kurze B-Roll-Clips.</p>
+        <p>Ideal als kleiner Einstieg oder als Ergänzung für alle, die schon einen Avatar haben.</p>
+        <table>
+          <tbody>
+            <tr><td>Preis</td><td class="pct">12 €</td></tr>
+            <tr><td>Deine Provision</td><td class="pct">40 %</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-bottom:0">Dein Affiliate-Link ist derselbe wie für den Kurs – <a href="#so-gehts">so funktioniert's</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Provision -->
+  <section>
+    <div class="wrap">
+      <h2>Deine Provision</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Produkt</th><th>Provision</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mobile Avatar Atelier (Kurs)</td><td class="pct">40 %</td></tr>
+            <tr><td>Der Avatar-Fahrplan (PDF)</td><td class="pct">40 %</td></tr>
+            <tr><td>22 Alltagsszenen (PDF)</td><td class="pct">40 %</td></tr>
+          </tbody>
+        </table>
+        <div class="note">
+          <strong>Du hast den Kurs gekauft?</strong> Dann bekommst du <strong>50 %</strong> auf den Kurs und <strong>60 %</strong> auf den Avatar-Fahrplan. Trag dafür deine Bestellnummer und deine Digistore24-ID in dieses Formular ein:
+          <p style="margin:14px 0 0"><a class="btn" href="https://forms.gle/swNcCFRTdRUGvGR68" target="_blank" rel="noopener">Höhere Provision freischalten</a></p>
+        </div>
+        <p class="hint" style="margin-top:16px"><strong>Launchpreis: 27 €</strong> – gilt bis 17.12.2026. Danach kostet der Kurs 47 €.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vorteile -->
+  <section>
+    <div class="wrap">
+      <h2>Deine Vorteile als Partnerin</h2>
+      <div class="card">
+        <ul style="padding-left:20px">
+          <li style="margin-bottom:8px"><strong>Hohe Provision:</strong> 40 % auf alle drei Produkte, als Kurskäuferin bis zu 60 %.</li>
+          <li style="margin-bottom:8px"><strong>Ein Link für alles:</strong> Über deinen Affiliate-Link verdienst du an Kurs, Avatar-Fahrplan und 22 Alltagsszenen.</li>
+          <li style="margin-bottom:8px"><strong>Automatische Auszahlung:</strong> Abrechnung und Auszahlung laufen komplett über Digistore24.</li>
+          <li style="margin-bottom:8px"><strong>Fertige Werbevorlagen:</strong> Carousel-Texte, Reel-Hook und Beschreibungen zum Kopieren.</li>
+          <li><strong>Leicht zu empfehlen:</strong> günstiger Einstiegspreis und ein klares Versprechen – dein Avatar in einer Stunde, nur mit dem Handy.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- So funktioniert's -->
+  <section id="so-gehts">
+    <div class="wrap">
+      <h2>So funktioniert's</h2>
+      <div class="card">
+        <ol class="steps">
+          <li>
+            <h3>Partnerin werden</h3>
+            <p>Klick auf den Button und beantrage die Partnerschaft bei Digistore24 – für Kurs, Avatar-Fahrplan und 22 Alltagsszenen auf einmal.</p>
+            <a class="btn" href="https://www.digistore24.com/signup/779624,779561,774094/" target="_blank" rel="noopener">Jetzt Partnerin werden</a>
+          </li>
+          <li>
+            <h3>Deinen Affiliate-Link erstellen</h3>
+            <div class="linkbox" id="afflink">https://www.azeeza.de/mobile-avatar-atelier.html?aff=DIGISTOREID</div>
+            <button class="btn-small" data-copy="afflink">Link kopieren</button>
+            <p class="hint" style="margin-top:10px"><strong>Ersetze DIGISTOREID durch deine eigene Digistore24-ID.</strong> Sonst wird deine Provision nicht gezählt. Der Link gilt für alle drei Produkte, denn auf der Seite kann man Kurs, Avatar-Fahrplan und 22 Alltagsszenen kaufen.</p>
+          </li>
+          <li>
+            <h3>Bewerben und verdienen</h3>
+            <p style="margin-bottom:0">Nutze die Werbevorlagen unten für deinen Content und setz deinen Link in deine Bio.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Werbevorlagen: Carousel -->
+  <section>
+    <div class="wrap">
+      <h2>Werbevorlage: Carousel</h2>
+      <p>Gestalte damit dein eigenes Carousel – am besten mit deinem eigenen Avatar.</p>
+
+      <div class="card">
+        <span class="slide-label">Slide 1 · Einführung</span>
+        <div class="copyblock" id="s0">4 Gründe, warum dieser KI-Avatar-Kurs anders ist</div>
+        <button class="btn-small" data-copy="s0">Kopieren</button>
+      </div>
+
+      <div class="card">
+        <span class="slide-label">Slide 2</span>
+        <div class="copyblock" id="s1"><span class="slide-title">1. Es ist kein RIESEN-Kurs, in den du eine Menge investieren musst</span>
+Sobald man von KI-Avataren spricht, kommen Kurse für 300–600 Euro. Dass es aber ganz einfach und basic sein kann, erzählt natürlich keiner.</div>
+        <button class="btn-small" data-copy="s1">Kopieren</button>
+      </div>
+
+      <div class="card">
+        <span class="slide-label">Slide 3</span>
+        <div class="copyblock" id="s2"><span class="slide-title">2. Es ist super schnell absolviert und dein Avatar steht innerhalb einer Stunde</span>
+Der Kurs dauert nur eine Stunde und zeigt dir alles vom Bild bis zur Videoerstellung ohne Sprache (B-Roll-Videos für kurze Reels).</div>
+        <button class="btn-small" data-copy="s2">Kopieren</button>
+      </div>
+
+      <div class="card">
+        <span class="slide-label">Slide 4</span>
+        <div class="copyblock" id="s3"><span class="slide-title">3. Du machst das nur über dein Handy</span>
+Kein Laptop einschalten, kein Tablet hernehmen. Alles läuft direkt über dein Handy.</div>
+        <button class="btn-small" data-copy="s3">Kopieren</button>
+      </div>
+
+      <div class="card">
+        <span class="slide-label">Slide 5</span>
+        <div class="copyblock" id="s4"><span class="slide-title">4. Keine 500 Tools zur Auswahl, bei denen du nicht mehr weißt, was du hernehmen sollst</span>
+Es gibt nur zwei ausgewählte Tools (Bild + Video) – ohne hohe Credit-Kosten.</div>
+        <button class="btn-small" data-copy="s4">Kopieren</button>
+      </div>
+
+      <div class="card">
+        <span class="slide-label">Slide 6 · Schluss</span>
+        <div class="copyblock" id="s5">Neugierig? Den Link zum Mobile Avatar Atelier findest du in meiner Bio 👆</div>
+        <button class="btn-small" data-copy="s5">Kopieren</button>
+      </div>
+
+      <div class="card">
+        <span class="slide-label">Beschreibung</span>
+        <div class="copyblock" id="cap1">Du willst einen KI-Avatar, aber keinen 500-€-Kurs? 👀
+Im Mobile Avatar Atelier:
+✔️ kein riesiger Kurs, in den du eine Menge investieren musst
+✔️ dein Avatar steht innerhalb einer Stunde
+✔️ alles nur über dein Handy
+✔️ zwei ausgewählte Tools statt 500, ohne hohe Credit-Kosten
+Ideal für kurze B-Roll-Videos für deine Reels.
+👉 Link in Bio</div>
+        <button class="btn-small" data-copy="cap1">Beschreibung kopieren</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Werbevorlagen: Reel -->
+  <section>
+    <div class="wrap">
+      <h2>Werbevorlage: Reel</h2>
+      <p>Dreh ein kurzes Reel mit deinem Avatar und setz diese Hook als Text darauf.</p>
+
+      <div class="card">
+        <span class="slide-label">Hook</span>
+        <div class="copyblock" id="hook">POV: Du willst ein Business auf Instagram starten, aber dein Gesicht nicht zeigen?
+
+Hier ist die Lösung 👇🏻</div>
+        <button class="btn-small" data-copy="hook">Hook kopieren</button>
+      </div>
+
+      <div class="card">
+        <span class="slide-label">Beschreibung</span>
+        <div class="copyblock" id="cap2">Du hast Lust auf ein eigenes Business auf Instagram, aber dein Gesicht willst du lieber für dich behalten? Dann ist ein KI-Avatar genau das Richtige für dich 🤍
+
+Im Mobile Avatar Atelier erstellst du deinen eigenen Avatar und daraus kurze B-Roll-Videos für deine Reels:
+✔️ in nur einer Stunde
+✔️ komplett über dein Handy
+✔️ mit nur zwei ausgewählten Tools
+
+Kein riesiger Kurs, kein Technik-Chaos. Einfach anfangen.
+👉 Den Link findest du in meiner Bio</div>
+        <button class="btn-small" data-copy="cap2">Beschreibung kopieren</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section class="cta">
+    <div class="wrap">
+      <h2>Fragen?</h2>
+      <p>Schreib mir gern – ich helfe dir weiter.</p>
+      <a class="btn" href="mailto:kontakt@azeeza.de">kontakt@azeeza.de</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 azeeza media</p>
+    <p>
+      <a href="https://azeeza.de/impressum.html">Impressum</a>
+      <a href="https://azeeza.de/datenschutz.html">Datenschutz</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve,reject){
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      try{document.execCommand('copy');resolve();}catch(e){reject(e);}
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    var original=btn.textContent;
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.getAttribute('data-copy'));
+      var text=el.innerText.trim();
+      copyText(text).then(function(){
+        btn.textContent='Kopiert ✓';btn.classList.add('copied');
+        setTimeout(function(){btn.textContent=original;btn.classList.remove('copied');},1800);
+      });
+    });
+  });
+</script>
+</body>
+</html>
